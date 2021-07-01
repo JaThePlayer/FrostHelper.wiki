@@ -3,7 +3,9 @@ Entity Movers allow you to move entities which normally don't have such function
 # Properties
 * Types -> A comma-seperated list of types/entity SID's that will be moved.
 
-  To get an entity's SID, select the entity which you want to move inside of a map editor, open the property window. The SID will be visible in the window title.![](https://cdn.discordapp.com/attachments/641357872726278154/860122749825581056/unknown.png)
+  To get an entity's SID, select the entity which you want to move inside of a map editor, open the property window. The SID will be visible in the window title.
+
+![](https://cdn.discordapp.com/attachments/641357872726278154/860122749825581056/unknown.png)
 
   Using the C# Full Type name is also supported.
 
