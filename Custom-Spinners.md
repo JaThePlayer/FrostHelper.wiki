@@ -18,6 +18,7 @@ A spinner with customizability options, and better performance
   This can be used to use vanilla sprites, or to stay compatible with Viv Helper's custom spinners
 * Destroy Color -> Hex or XNA color to use for particles that get created when the spinner is destroyed (by the Badeline Boss for example)
 * Tint -> Hex or XNA color to use to tint the sprites used by this spinner. The default (`ffffff`) doesn't change the sprites' color at all.
+* Border Color -> Color to use to tint the borders.
 * Dash Through -> Whether it's possible to go through the spinner without dying when dashing
 * Bloom Alpha -> The Alpha value used for the bloom for this spinner. If set to `0`, then the spinner doesn't have any bloom (default)
 * Bloom Radius -> The radius of the bloom for this spinner. If set to `0`, then the spinner doesn't have any bloom (default)
