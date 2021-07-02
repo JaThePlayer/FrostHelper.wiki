@@ -4,16 +4,24 @@ A spinner with customizability options, and better performance
 * Attach To Solid -> same as vanilla spinners, makes them attach to moving solid blocks (such as switch gates, zip movers, etc.)
 * Directory -> The directory path, relative `Graphics/Atlases/Gameplay/`, to take sprites from.
   
+  **Note that the path should use `/` instead of `\`, and shouldn't end with `/`**
+
   By default, this directory is expected to have sprites named this way: `bg.png`, `fg00.png`, `fg01.png`, `fg02.png`, `fg03.png`
 
   Note that this structure is different from vanilla spinners!
+  
+  Example: If `directory` is `danger/coolCustomSpinner`, then sprites will be taken from `danger/coolCustomSpinner/bg.png`, `danger/coolCustomSpinner/fg00.png` and so on.
 
   If you want to use vanilla spinner sprites with custom spinners:
   * Set the `Directory` property to `danger/crystal`
   * Set the `Sprite Path Suffix` property to any of the following: `_blue`, `_red`, `_purple`, `_white`
 * Sprite Path Suffix -> The suffix to add to the path of all sprite images.
+  
+  The suffix is added after `fg` or `bg`, but before numbers indicating the frame number - `00`, `01`, `02`, `03`
 
-  For example, if `Sprite Path Suffix` is `_white`, and `Directory` is `danger/crystal`, then the sprites used will be named: `danger/crystal/bg_white.png`, instead of the default `danger/crystal/bg.png` (This would make the spinner use the vanilla white spinner sprites, which have higher contrast than Frost Helper default ones)
+  Example: if `Sprite Path Suffix` is `_`, the spinner will expect sprites in the format: `bg_.png`, `fg_00.png`, `fg_01.png`, `fg_02.png`, `fg_03.png`
+
+  Example: if `Sprite Path Suffix` is `_white`, and `Directory` is `danger/crystal`, then the sprites used will be named: `danger/crystal/bg_white.png`, instead of the default `danger/crystal/bg.png` (This would make the spinner use the vanilla white spinner sprites, which have higher contrast than Frost Helper default ones)
 
   This can be used to use vanilla sprites, or to stay compatible with Viv Helper's custom spinners
 * Destroy Color -> Hex or XNA color to use for particles that get created when the spinner is destroyed (by the Badeline Boss for example)
