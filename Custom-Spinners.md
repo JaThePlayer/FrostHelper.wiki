@@ -4,7 +4,7 @@ A spinner with customizability options, and better performance
 * Attach To Solid -> same as vanilla spinners, makes them attach to moving solid blocks (such as switch gates, zip movers, etc.)
 * Directory -> The directory path, relative to `Graphics/Atlases/Gameplay`, to take sprites from.
   
-  **Note that the path should use `/` instead of `\`, and shouldn't end with `/`**
+  **Note that the path should use `/` instead of `\`, and shouldn't end or begin with `/`**
 
   By default, this directory is expected to have sprites named this way: `bg.png`, `fg00.png`, `fg01.png`, `fg02.png`, `fg03.png`
 
