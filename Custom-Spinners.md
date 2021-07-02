@@ -2,7 +2,7 @@ A spinner with customizability options, and better performance
 
 # Properties
 * Attach To Solid -> same as vanilla spinners, makes them attach to moving solid blocks (such as switch gates, zip movers, etc.)
-* Directory -> The directory path, relative `Graphics/Atlases/Gameplay/`, to take sprites from.
+* Directory -> The directory path, relative to `Graphics/Atlases/Gameplay`, to take sprites from.
   
   **Note that the path should use `/` instead of `\`, and shouldn't end with `/`**
 
