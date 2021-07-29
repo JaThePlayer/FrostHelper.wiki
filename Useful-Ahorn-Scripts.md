@@ -15,6 +15,8 @@ for room in loadedState.side.map.rooms
                         entity.data["bloomRadius"] = 0.0, # change to what you want
                         entity.data["moveWithWind"] = false, # change to what you want
                         entity.data["dashThrough"] = false, # change to what you want
+                        entity.data["rainbow"] = false, # change to what you want
+			entity.data["collidable"] = true, # change to what you want
 		end
 	end
 end
