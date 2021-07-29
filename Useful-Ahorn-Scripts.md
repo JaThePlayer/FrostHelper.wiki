@@ -37,7 +37,9 @@ for room in loadedState.side.map.rooms
 				"moveWithWind" => false, # change to what you want
 				"dashThrough" => false, # change to what you want
 				"bloomAlpha" => 0.0, # change to what you want
-				"bloomRadius" => 0.0 # change to what you want
+				"bloomRadius" => 0.0, # change to what you want
+                                "rainbow" => false, # change to what you want
+				"collidable" => true, # change to what you want
 			), entity.id)
 			push!(room.entities, newSpinner)
 		end
