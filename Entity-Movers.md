@@ -1,15 +1,7 @@
 Entity Movers allow you to move entities which normally don't have such functionality.
 
 # Properties
-* Types -> A comma-seperated list of types/entity SID's that will be moved.
-
-  To get an entity's SID, select the entity which you want to move inside of a map editor, open the property window. The SID will be visible in the window title.
-
-![](https://cdn.discordapp.com/attachments/641357872726278154/860122749825581056/unknown.png)
-
-  Using the C# Full Type name is also supported.
-
-  Example: `jumpThru,spikesUp,FrostHelper/SpringFloor` -> Jumpthroughs, spikes and Frost Helper Custom Springs will be moved.
+* Types -> A comma-seperated list of types/entity SID's that will be moved. [Refer to this wiki page](https://github.com/JaThePlayer/FrostHelper/wiki/Complex-Property-Types#entity-types)
 * Blacklist -> If enabled, the list from the `Types` property acts as a blacklist instead of a whitelist -> All entities **except** the ones specified in the `Types` property will be moved.
 * Easing -> Easing type to use for movement. There are many available, just experiment with them until you find something you like.
 * Must Collide -> Whether only entities that are inside of the entity mover will be moved. If set to to false, **all** entities in the room specified by the `Types` property will be moved.
