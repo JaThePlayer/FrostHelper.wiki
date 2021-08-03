@@ -32,3 +32,4 @@ A spinner with customizability options, and better performance
 * Bloom Radius -> The radius of the bloom for this spinner. If set to `0`, then the spinner doesn't have any bloom (default)
 * Move With Wind -> Whether the spinner moves if the room is windy... never used before as far as I know
 * Rainbow -> Whether this spinner is rainbow. Supports Max's Helping Hand's rainbow spinner color controller
+* Draw Outline -> Whether this spinner should render its outlines
