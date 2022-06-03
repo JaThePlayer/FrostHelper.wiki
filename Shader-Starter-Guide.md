@@ -23,7 +23,7 @@ Download the compiler from [here](https://github.com/JaThePlayer/CelesteShaderCo
 
 In your mod, create an `Effects` folder in the same directory as the `everest.yaml`, and create another subfolder with some unique name (just like you'd do for graphics/maps/etc). In this guide, I'll call it `CoolTestMod`.
 
-Inside this directory, create a `runCompiler.bat` file. Open it with any text editor (by using `right click -> Edit`), and paste the full path to the `CelesteShaderCompiler.exe` file you downloaded earlier, then save the file. Now you can simply double click the file at any time to open the compiler.
+Inside this directory, create a `runCompiler.bat` file. Open it with any text editor (by using `right click -> Edit`), and paste the full path to the `CelesteShaderCompiler.exe` file you downloaded earlier, then save the file. Now you can simply double click the file at any time to open the compiler. Make sure to not publish this file together with your mod. Alternatively, you can simply open the compiler in this directory via the command line.
 
 The compiler works a bit differently than usual - instead of having to run it every time you make a change, it simply stays open and watches for any `.fx` file changes in the directory it's in. However, it's worth noting that **it will not detect when a new file gets created, meaning you will need to re-run the compiler whenever you make a new shader**.
 
