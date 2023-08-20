@@ -66,6 +66,11 @@ In this case, it is used to make sure that both of the bullets are shot at the s
 The `shoot`, `shootAt` and `beam` functions actually accept an *optional* argument, which allows customizing the bullets/beams.
 
 ## Custom Bullets
+The `shoot` and `shootAt` functions accept a table containing any number of these values:
+* angle (number?, default: nil) - Specifies the angle (in degrees) to shoot at, instead of targeting the player.
+* angleOffset (number, default: 0) - The offset in angle (in degrees) to apply to the shot. You can use this to shoot bullets not exactly at the player.
+* speed (number, default: 100) - Specifies the movement speed of the bullet (in pixels/second)
+* waveStrength (number, default: 3) - How much (in pixels) the bullet waves around perpendicularly to the angle.
 
 This example code makes Badeline shoot bullets in 4 cardinal directions, then the next time, in 4 diagonals.
 ```lua
@@ -92,12 +97,7 @@ end
 ```
 https://github.com/JaThePlayer/FrostHelper/assets/50085307/20a99391-104d-4b4e-b47a-acdaa1eb08c9
 
-Custom bullets accept way more arguments:
-* angle (number?, default: nil) - Specifies the angle (in degrees) to shoot at, instead of targeting the player.
-* angleOffset (number, default: 0) - The offset in angle (in degrees) to apply to the shot. You can use this to shoot bullets not exactly at the player.
-* speed (number, default: 100) - Specifies the movement speed of the bullet (in pixels/second)
-* waveStrength (number, default: 3) - How much (in pixels) the bullet waves around perpendicularly to the angle.
-
+Another example:
 ```lua
 function ai()
     while true do
