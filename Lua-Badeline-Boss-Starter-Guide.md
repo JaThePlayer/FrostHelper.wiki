@@ -8,7 +8,7 @@ In this tutorial, the file will be at `Assets/testMod/myCoolBoss.lua`
 ![image](https://github.com/JaThePlayer/FrostHelper/assets/50085307/9f4219dc-de71-4b34-be78-78528abf4a93)
 
 In a map editor, set the `Filename` field of the Lua Boss entity to this path, without the file extension. For our path, this will be `Assets/testMod/myCoolBoss`.
-Remember to ALWAYS use forward slashes (/) instead of backslashes (\), even on Windows.
+Remember to ALWAYS use forward slashes (/) instead of backslashes (\\), even on Windows.
 
 ![image](https://github.com/JaThePlayer/FrostHelper/assets/50085307/e030daaf-c6a1-4494-b047-960a06d9922b)
 
