@@ -19,12 +19,6 @@ The main difference is that `SAMPLE_TEXTURE(text, uv)` can only get the pixels o
 This is perfect, as it means you get a fully transparent color for all pixels which don't get filled in by those styles, making it easy to mask your shader to not render over the entire screen.
 
 ```hlsl
-float yoyo(float value) {
-    return value <= 0.5
-        ? value
-        : 1. - (value);
-}
-
 float dist(float2 p1, float2 p2) {
     float2 a = abs(p2 - p1);
 
