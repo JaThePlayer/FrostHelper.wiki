@@ -13,8 +13,8 @@ For instance, here's a screenshot from one of my upcoming maps:
 
 # Prerequisites
 * Some coding knowledge (Celeste uses **HLSL**, which is quite similar to C-like languages syntactically)
-* An HLSL compiler that can output .cso files compatible with Celeste. This guide will use my [wrapper for XNA's EffectImporter](https://github.com/JaThePlayer/CelesteShaderCompiler)
-* A properly packaged mod with `FrostHelper 1.36.0` as a dependency in the `everest.yaml`
+* An HLSL compiler that can output .cso files compatible with Celeste. This guide will use my [wrapper for XNA's EffectImporter](https://github.com/JaThePlayer/CelesteShaderCompiler). Other compilers are also available.
+* A properly packaged mod with `FrostHelper 1.36.0` or newer as a dependency in the `everest.yaml`
 * Lönn
 * This guide assumes you use Windows, I'm not sure my compiler works on Linux due to the XNA dependency.
 
