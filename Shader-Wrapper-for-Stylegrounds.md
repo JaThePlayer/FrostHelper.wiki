@@ -28,8 +28,6 @@ float dist(float2 p1, float2 p2) {
 float4 SpritePixelShader(float2 uv : TEXCOORD0) : COLOR0
 {
     float2 center = float2(.5,.5);
-
-    float2 worldPos = (uv * Dimensions) + CamPos;
     float4 color = SAMPLE_TEXTURE(text, uv);
     float timeScaled = Time * .35;
 
