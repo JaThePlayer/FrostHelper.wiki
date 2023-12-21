@@ -95,6 +95,7 @@ function ai()
     end
 end
 ```
+
 https://github.com/JaThePlayer/FrostHelper/assets/50085307/20a99391-104d-4b4e-b47a-acdaa1eb08c9
 
 Another example:
@@ -125,6 +126,7 @@ The `beam` function accepts a table with these values as arguments:
 * rotationSpeed (number, default: 200) - How fast the beam rotates to follow the player. Very high values might make the beam unavoidable.
 * followTime (number, default: 0.9) - How long (in seconds) the beam follows the player.
 * lockTime (number, default: 0.5) - How long (in seconds) the beam stays locked to a certain angle after `followTime` expires, before the beam actualy gets shot and becomes deadly.
+* angle (number?, default: nil, requires Frost Helper 1.47.0) - Angle (in degrees) to shoot at. When present, the beam is no longer shot at the player, and `followTime` gets ignored completely.
 ```lua
 function ai()
     while true do
@@ -141,6 +143,37 @@ function ai()
 end
 ```
 https://github.com/JaThePlayer/FrostHelper/assets/50085307/1b2bd0b5-6414-4295-8c44-beabfaffab5a
+
+### Multiple beams at once
+To shoot multiple beams at once, as of Frost Helper 1.47.0, you can pass multiple arguments at once to the `beam` function, and all the beams will be shot at the same time.
+```lua
+function ai()
+   while true do
+        beam({
+            angle = 0
+        },
+        {
+            angle = 45
+        },
+        {
+            angle = 90
+        },
+        {
+            angle = 180
+        },
+        {
+            angle = 270
+        },
+        {
+            angle = 315
+        })
+        wait(0.3)
+    end
+end
+```
+
+https://github.com/JaThePlayer/FrostHelper/assets/50085307/af45be84-8c53-4b2e-8ff2-b01435be37b7
+
 
 # Changing AI based on current node
 If you want your boss to act differently based on how many times it has been hit, you can use the `nodeIndex` variable. It stores which node the boss is currently on.
