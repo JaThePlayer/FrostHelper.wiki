@@ -258,3 +258,17 @@ end
 
 https://github.com/JaThePlayer/FrostHelper/assets/50085307/4058e340-26ef-4e42-918b-e90ee6b1bf87
 
+
+# Misc Code Snippets
+
+## Seeded Randomness
+Lua's built-in `math.random()` can be used to get random values, and `math.randomseed(seed)` to seed it.
+To make a map with random attacks remotely TAS-able, you can seed the randomness using the current session timer: (`getBoss()` requires Frost Helper 1.47.1)
+```lua
+-- seed rng with the session timer
+math.randomseed(getBoss().Scene.Session.Time)
+-- get random value in range [1, 4]
+math.random(1, 4)
+```
+
+
