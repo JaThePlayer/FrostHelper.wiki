@@ -3,11 +3,13 @@ This page is a wip, so it's probably not that useful yet
 
 # Intro
 
-Activators are a set of triggers added by Frost Helper (Lonn only), which are a replacement for Trigger Triggers.
+Activators are a set of triggers added by Frost Helper (Lonn only), which are a alternative to Trigger Triggers.
 
-They are **very optimised for performance** - most likely, the triggers you're activating will be more laggy than Activators themselves, unlike Trigger Triggers which run some expensive hooks in the background. (Though those will improve quite a bit in the near future)
+These are **very optimised for performance** - most likely, the triggers you're activating will be more laggy than Activators themselves!
 
-TODO: explain behaviour differences between tt's and activators
+**Activators are not always equivalent to Trigger Triggers** - Activators made certain trade-offs for better performance.
+Most notably, Fade triggers of various kinds will most likely not work well with Activators, but they should work with Trigger Triggers.
+In general though, triggers that do something immediately upon the player entering them, and don't depend on the player position, will work just fine with Activators and cause less lag than Trigger Triggers.
 
 # The Basics
 Activators are split into two categories:
