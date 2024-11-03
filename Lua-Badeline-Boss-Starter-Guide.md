@@ -272,3 +272,24 @@ math.random(1, 4)
 ```
 
 
+## Doing multiple things at once
+If you want to perform multiple actions at once, even if they're blocking, you can use the `startCoroutine(func)` function.
+This example allows the boss to shoot beams constantly while also toggling the `dark` flag each second
+```lua
+function ai()
+    -- the code inside the callback will run in the background without blocking the attacking ai.
+    -- the coroutine will automatically end once the boss gets hit.
+    startCoroutine(function ()
+        while true do
+            setFlag("dark", true)
+            wait(1)
+            setFlag("dark", false)
+            wait(1)
+        end
+    end)
+
+    while true do
+        beam()
+        wait(0.5)
+    end
+end
