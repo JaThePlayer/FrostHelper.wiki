@@ -26,7 +26,7 @@ Because flags get converted to 0 and 1, you can perform arithmetic on flags as w
 
 
 ## Interactions with other mods
-While other mods might not support this feature, you can still make use of it control other flag-based entities.
+While other mods might not support this feature, you can still make use of it to control other flag-based entities.
 
 Say you want to change rainbow spinner colors when `#money>=5 && otherFlag` using a Flag Rainbow Spinner Color Controller.
 
