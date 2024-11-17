@@ -9,6 +9,11 @@ Instead of simply checking a single flag, **Session Expressions** can check mult
 - `flagName` - Providing a flag name on its own checks if that flag is set, returning 1 if it is, 0 otherwise.
 - `!flagName` - Inverts the logic for checking flags, returning 0 if the flag is set, 1 otherwise.
 - `#counterName` - Reads the value of a Session Counter instead of a flag.
+- `$deathsHere` - Returns how many times the player has died in this room, resets after a screen transition.
+- `$deaths` - Returns how many times the player has died this session.
+- `$hasGolden` - Returns whether the player is carrying a golden berry. 1 if they are, 0 otherwise.
+- `$restartedFromGolden` - Returns 1 if the current session started due to a golden death.
+- `$coreMode` - Returns the current core mode: 0 if not set, 1 if hot, 2 if cold.
 
 ## Arithmetic
 When working with Session Counters, it can be useful to perform arithmetic on them.
