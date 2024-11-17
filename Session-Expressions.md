@@ -29,6 +29,15 @@ Because flags get converted to 0 and 1, you can perform arithmetic on flags as w
 - For example: `(flagA && flagB) || flagC` is met if either both flagA and B are set, or flagC. (or all of them at once)
 - For example: `#money >= #cost && canBuyUpgrades`
 
+## Session Counter Trigger
+Session Counter Triggers support Session Expressions in the `Value` field (as do many other session counter related triggers)
+However, there are 2 major differences when using Expressions in them:
+- For backwards compatibility, **providing a name on its own treats that name as a Session Counter, not a flag!** (That is, setting Value to `name` will read the *session counter* called `name`, not a flag! However, `name + 2` will read a *flag* called `name`!)
+- Expressions are treated as returning a number, not a boolean value. 
+
+For example, if you want to set a Counter `points` to the sum of the deaths in the current room plus the value of a Counter `bonus`:
+![image](https://github.com/user-attachments/assets/b8f10b6b-510b-4ce6-84f0-7b07d08ead8c)
+
 
 ## Interactions with other mods
 While other mods might not support this feature, you can still make use of it to control other flag-based entities.
@@ -38,3 +47,23 @@ Say you want to change rainbow spinner colors when `#money>=5 && otherFlag` usin
 You can use a `Flag If Expression` controller entity, which sets a flag if a Session Expression is met, and unsets it immediately when it isn't.
 ![image](https://github.com/user-attachments/assets/5231a9fb-349b-4ddf-8c7d-2bdfbf1ce191)
 
+## API
+Frost Helper provides a MonoMod Export api for creating and evaluating Session Expressions:
+```cs
+[ModExportName("FrostHelper")]
+public static class API {
+  // ...
+
+  /// <summary>
+  /// Creates an object which can evaluate a Session Expression.
+  /// The returned object can be passed to <see cref="GetIntSessionExpressionValue"/>
+  /// </summary>
+  public static bool TryCreateSessionExpression(string str, [NotNullWhen(true)] out object? expression);
+
+  /// <summary>
+  /// Returns the current value of a Session Expression as an integer.
+  /// The object passed as the 1st argument needs to be created via <see cref="TryCreateSessionExpression"/>
+  /// </summary>
+  public static int GetIntSessionExpressionValue(object expression, Session session);
+}
+```
