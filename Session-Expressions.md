@@ -23,6 +23,8 @@ All commands start with `$`, and allow you to get access to various values, not 
 - `$stamina` - Current player stamina. (float)
 - `$speed.x` - Player's speed on the X-axis.
 - `$speed.y` - Player's speed on the Y-axis.
+- `$pi` - The value of Pi
+- `$dtime` - The delta time between frames, taking into account Assist Mode options.
 
 ## Arithmetic
 When working with Session Counters, it can be useful to perform arithmetic on them.
@@ -78,6 +80,14 @@ These values are floats in the range [-1, 1]. When playing on a controller, thes
 
 For example `$input.aim.y < 0` checks if the player is aiming downwards.
 
+## Functions
+Functions can be called like `$func(arg1, arg2, ...)`:
+- `$min(arg1, arg2, ...)` - returns the smallest value from all provided arguments.
+- `$max(arg1, arg2, ...)` - returns the largest value from all provided arguments.
+- `$clamp(x, min, max)` - clamps the value of `x` so that its between `min` and `max`
+- `$abs(x)` - Returns the absolute value of `x`
+- `$sin(x)`, `$cos(x)`, `$tan(x)` - Calculates trigonometrical functions, `x` is assumed to be in radians. (Tip: `$pi`)
+
 # Example Usage
 
 ## Session Counter Trigger
@@ -99,54 +109,4 @@ You can use a `Flag If Expression` controller entity, which sets a flag if a Ses
 ![image](https://github.com/user-attachments/assets/5231a9fb-349b-4ddf-8c7d-2bdfbf1ce191)
 
 ## API
-Frost Helper provides a MonoMod Export api for creating and evaluating Session Expressions:
-```cs
-[ModExportName("FrostHelper")]
-public static class API {
-  // ...
-
-  /// <summary>
-  /// Creates an object which can evaluate a Session Expression.
-  /// The returned object can be passed to <see cref="GetIntSessionExpressionValue"/>
-  /// </summary>
-  public static bool TryCreateSessionExpression(string str, [NotNullWhen(true)] out object? expression);
-
-  /// <summary>
-  /// Returns the current value of a Session Expression.
-  /// The object passed as the 1st argument needs to be created via <see cref="TryCreateSessionExpression"/>
-  /// </summary>
-  public static object GetSessionExpressionValue(object expression, Session session);
-
-  /// <summary>
-  /// Returns the current value of a Session Expression as a bool, coercing if needed.
-  /// The object passed as the 1st argument needs to be created via <see cref="TryCreateSessionExpression"/>
-  /// </summary>
-  public static bool GetBoolSessionExpressionValue(object expression, Session session);
-
-  /// <summary>
-  /// Returns the current value of a Session Expression as an integer, coercing if needed.
-  /// The object passed as the 1st argument needs to be created via <see cref="TryCreateSessionExpression"/>
-  /// </summary>
-  public static int GetIntSessionExpressionValue(object expression, Session session);
-
-  /// <summary>
-  /// Returns the current value of a Session Expression as a float, coercing if needed.
-  /// The object passed as the 1st argument needs to be created via <see cref="TryCreateSessionExpression"/>
-  /// </summary>
-  public static float GetFloatSessionExpressionValue(object expression, Session session);
-
-  /// <summary>
-  /// Returns the type that the given session expression will return, or typeof(object) if that's unknown.
-  /// The object passed as the 1st argument needs to be created via <see cref="TryCreateSessionExpression"/>
-  /// </summary>
-  public static Type GetSessionExpressionReturnedType(object expression);
-
-  /// <summary>
-  /// Registers a simple Session Expression command, which will be accessible via $modName.cmdName in Session Expressions.
-  /// </summary>
-  /// <param name="modName">Name of the mod which registers this command. Will be used to prefix the command name</param>
-  /// <param name="cmdName">Name of the command</param>
-  /// <param name="func">Function called each time the command needs to be evaluated</param>
-  public static void RegisterSimpleSessionExpressionCommand(string modName, string cmdName, Func<Session, object> func);
-}
-```
+Frost Helper provides a MonoMod Export api for creating and evaluating Session Expressions: [Link](https://github.com/JaThePlayer/FrostHelper/blob/master/Code/FrostHelper/API/Api.SessionExpressions.cs)
