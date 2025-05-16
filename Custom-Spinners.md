@@ -61,6 +61,9 @@ Finally, in a map editor, set the `Directory` field of your spinners to `danger/
 The `!` at the end of the path tells Frost Helper that you want to use an animated spinner.<br>
 The dropdown in a map editor can automatically detect animations and will add the `!` for you.<br>
 
+> [!IMPORTANT]
+> Make sure to restart the game and Lonn after adding your custom sprites, or else they will not know about the new sprites and will show missing png's even if the path is correct!
+
 
 ## fhAnimation.yaml
 Animated spinners render at 12 frames/second by default, and pick a random frame to start the animation from.
