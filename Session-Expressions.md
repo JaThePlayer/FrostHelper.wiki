@@ -87,6 +87,22 @@ Functions can be called like `$func(arg1, arg2, ...)`:
 - `$clamp(x, min, max)` - clamps the value of `x` so that its between `min` and `max`
 - `$abs(x)` - Returns the absolute value of `x`
 - `$sin(x)`, `$cos(x)`, `$tan(x)` - Calculates trigonometrical functions, `x` is assumed to be in radians. (Tip: `$pi`)
+- `$pow(x, y)`- x raised to the power of y
+- `$pow2(x)` - x raised to the power of 2
+- `$sqrt(x)` - square root of x
+- `$cbrt(x)` - cube root of x
+- `$exp(x)` - e raised to the power of x
+- `$exp2(x)` - 2 raised to the power of x
+- `$log(x, y)` - The base-y logarithm of x
+- `$logn(x)` - The natural logarithm of x
+- `$log2(x)` - The base-2 logarithm of x
+- `$log10(x)` - The base-10 logarithm of x
+- `$lerp(x, y, amount)` - Performs a linear interpolation between two values based on the given weight.
+Params:
+x — The first value, which is intended to be the lower bound.
+y — The second value, which is intended to be the upper bound.
+amount — A value between 0 and 1, that indicates the weight of the interpolation.
+
 
 # Example Usage
 
