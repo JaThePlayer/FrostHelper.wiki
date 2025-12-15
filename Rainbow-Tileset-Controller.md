@@ -1,6 +1,6 @@
 The Rainbow Tileset Controller allows you to make any tileset rainbow.
 
-**Works with Max's Helping Hand's Rainbow Spinner Controller!**
+**Works with Maddie's Helping Hand's Rainbow Spinner Controller!**
 
 # Properties
 * Tilesets -> A comma-seperated list of tileset IDs to turn rainbow
