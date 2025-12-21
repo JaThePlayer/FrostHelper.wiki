@@ -5,29 +5,20 @@ Instead of simply checking a single flag, **Session Expressions** can check mult
 
 **A condition using these Expressions is considered to be met if the value of the Expression is not 0.**
 
-## Reading Session State
+# Basic Syntax
 - `flagName` - Providing a flag name on its own checks if that flag is set, returning 1 if it is, 0 otherwise.
 - `!flagName` - Inverts the logic for checking flags, returning 0 if the flag is set, 1 otherwise.
 - `#counterName` - Reads the value of a Session Counter (integer) instead of a flag.
 - `@sliderName` - Reads a Session Slider (floating-point number).
+- `$cmdName` - Uses a Simple Command. [List of commands](https://github.com/JaThePlayer/FrostHelper/wiki/Session-Expressions-Reference#Commands).
+- `$funcName(arg1, arg2, ..)` - Calls a function with the provided arguments. [List of functions](https://github.com/JaThePlayer/FrostHelper/wiki/Session-Expressions-Reference#Functions).
 
-## Commands
-All commands start with `$`, and allow you to get access to various values, not just those coming from the session. Mods can add their own commands.
-- `$deathsHere` - Returns how many times the player has died in this room, resets after a screen transition.
-- `$deaths` - Returns how many times the player has died this session.
-- `$hasGolden` - Returns whether the player is carrying a golden berry. 1 if they are, 0 otherwise.
-- `$restartedFromGolden` - Returns 1 if the current session started due to a golden death.
-- `$coreMode` - Returns the current core mode: 0 if not set, 1 if hot, 2 if cold.
-- `$photosensitive` - Returns whether Photosensitive Mode is enabled. 1 if it is, 0 otherwise.
-- `$dashes` - Current player dash count.
-- `$maxDashes` - Maximum allowed player dash count.
-- `$stamina` - Current player stamina. (float)
-- `$speed.x` - Player's speed on the X-axis.
-- `$speed.y` - Player's speed on the Y-axis.
-- `$pi` - The value of Pi
-- `$dtime` - The delta time between frames, taking into account Assist Mode options.
+# Logic
+`&&` and `||` operators can be used to compare 1/0 values, mostly useful for flags:
+- For example: `(flagA && flagB) || flagC` is met if either both flagA and B are set, or flagC. (or all of them at once)
+- For example: `#money >= #cost && canBuyUpgrades`
 
-## Arithmetic
+# Arithmetic
 When working with Session Counters, it can be useful to perform arithmetic on them.
 
 You can use basic arithmetic operators: `+ - * / % //` and comparison operators `<, <=, >, >=, ==, !=`
@@ -38,72 +29,46 @@ Because flags get converted to 0 and 1, you can perform arithmetic on flags as w
 
 NOTE: The `/` operator will perform integer division when supplied with integers on both the left and right side. That is, `5 / 2 == 2`. If you wish to force division on floating-point numbers instead, you can use the `//` operator, in which case `5 // 2 == 2.5`
 
-## Logic
-`&&` and `||` operators can be used to compare 1/0 values, mostly useful for flags:
-- For example: `(flagA && flagB) || flagC` is met if either both flagA and B are set, or flagC. (or all of them at once)
-- For example: `#money >= #cost && canBuyUpgrades`
+# Strings
 
-# Handling Inputs
-As of Frost Helper 1.61.0, Session Expressions can also read player inputs.
+String literals can be created with `"contents of your string"`.
 
-## Buttons
-To read vanilla buttons, you may use any of these Commands:
-- `$input.esc`, `$input.pause`
-- `$input.menuLeft`, `$input.menuRight`, `$input.menuUp`, `$input.menuDown`
-- `$input.menuConfirm`, `$input.menucancel`, `$input.menujournal`
-- `$input.quickrestart`
-- `$input.jump`
-- `$input.dash`
-- `$input.grab`
-- `$input.talk`
-- `$input.crouchDash` - Demodash
+String interpolation can be done by using `$(...)`, for example: `"Counter 'count' is: $(@count)"`.
 
-Modded buttons can be read via `$input.mod.modName.buttonName`, for example `$input.mod.MaxHelpingHand.ShowHints`.
+The most common usecase of strings is the `Counter Display Trigger`. For example, to create a visible distance traveled counter, the `Counter` field can be set to `"$($truncate($player.x / 8)) tiles"` (Notice the `"` characters surrounding the expression, needed to create a string in the first place):
+<details>
+<summary>Click to get a copy-able Counter Display trigger.</summary>  
 
-By default, these commands return 1 if the button is held, 0 if it isn't. If you wish to check for something else, you can add a suffix to the command:
-- `.check` - default behavior.
-- `.pressed` - Whether the button just got pressed.
-- `.released` - Whether the button is not held.
+```
+{
+    {
+        _fromLayer = "triggers",
+        _id = 9935,
+        _name = "FrostHelper/CounterDisplay",
+        _type = "trigger",
+        counter = "\"$($truncate($player.x / 8)) tiles\"",
+        height = 56,
+        icon = "",
+        iconColor = "ffffff",
+        removeFlag = "",
+        showOnRoomLoad = false,
+        textColor = "ffffff",
+        visibleFlag = "",
+        width = 8,
+        x = 1496,
+        y = 656
+    }
+}
+```
 
-For example, `$input.grab.pressed` checks if the player has just pressed the Grab button.
+</details>
 
-## Directional Inputs
-To read directional inputs, you can use these commands:
-- `$input.aim` - used for dashing.
-- `$input.feather` - used for flying in feathers.
-- `$input.mountainaim` - used in the overworld.
+## Indirect Access
+Interpolated strings can also be used to indirectly access flags, counters or sliders.
 
-Using one of those commands alone won't do much, you need to specify which axis you want to get with the right suffix:
-- `.x`
-- `.y`
-
-These values are floats in the range [-1, 1]. When playing on a controller, these might be non-integer values, but on keyboard, they will always be -1, 0 or 1. Make sure to keep this in mind, and check the *sign* of the values (using `< 0` or `> 0`) in most cases.
-
-For example `$input.aim.y < 0` checks if the player is aiming downwards.
-
-## Functions
-Functions can be called like `$func(arg1, arg2, ...)`:
-- `$min(arg1, arg2, ...)` - returns the smallest value from all provided arguments.
-- `$max(arg1, arg2, ...)` - returns the largest value from all provided arguments.
-- `$clamp(x, min, max)` - clamps the value of `x` so that its between `min` and `max`
-- `$abs(x)` - Returns the absolute value of `x`
-- `$sin(x)`, `$cos(x)`, `$tan(x)` - Calculates trigonometrical functions, `x` is assumed to be in radians. (Tip: `$pi`)
-- `$pow(x, y)`- x raised to the power of y
-- `$pow2(x)` - x raised to the power of 2
-- `$sqrt(x)` - square root of x
-- `$cbrt(x)` - cube root of x
-- `$exp(x)` - e raised to the power of x
-- `$exp2(x)` - 2 raised to the power of x
-- `$log(x, y)` - The base-y logarithm of x
-- `$logn(x)` - The natural logarithm of x
-- `$log2(x)` - The base-2 logarithm of x
-- `$log10(x)` - The base-10 logarithm of x
-- `$lerp(x, y, amount)` - Performs a linear interpolation between two values based on the given weight.
-Params:
-x — The first value, which is intended to be the lower bound.
-y — The second value, which is intended to be the upper bound.
-amount — A value between 0 and 1, that indicates the weight of the interpolation.
-
+- `f"flag_$(#x)"` - If counter `#x` is 0, checks flag `flag_0`, `#x == 1` checks `flag_1` etc.
+- `#"counter_$(#x)"`
+- `@"slider_$(#x)"`
 
 # Example Usage
 
@@ -115,7 +80,6 @@ However, there are 2 major differences when using Expressions in them:
 
 For example, if you want to set a Counter `points` to the sum of the deaths in the current room plus the value of a Counter `bonus`:
 ![image](https://github.com/user-attachments/assets/b8f10b6b-510b-4ce6-84f0-7b07d08ead8c)
-
 
 ## Interactions with other mods
 While other mods might not support this feature, you can still make use of it to control other flag-based entities.

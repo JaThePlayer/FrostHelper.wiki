@@ -3,6 +3,7 @@
 ## Entity Documentation
 [**Activators**](Activators)  
 [**Custom Spinners**](Custom-Spinners)  
+[**Custom Spinner Triggers**](Custom-Spinner-Trigger)  
 [**Entity Movers**](Entity-Movers)  
 [**Entity Rainbowifier**](Entity-Rainbowifier)  
 [**Rainbow Tileset Controller**](Rainbow-Tileset-Controller)  
@@ -10,6 +11,7 @@
 
 ## Session Expressions
 [**Basics**](Session-Expressions)  
+[**Reference**](Session-Expressions-Reference)  
 
 ## Shaders
 [**Starter Guide**](Shader-Starter-Guide)  
