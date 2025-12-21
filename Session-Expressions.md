@@ -8,7 +8,8 @@ Instead of simply checking a single flag, **Session Expressions** can check mult
 ## Reading Session State
 - `flagName` - Providing a flag name on its own checks if that flag is set, returning 1 if it is, 0 otherwise.
 - `!flagName` - Inverts the logic for checking flags, returning 0 if the flag is set, 1 otherwise.
-- `#counterName` - Reads the value of a Session Counter instead of a flag.
+- `#counterName` - Reads the value of a Session Counter (integer) instead of a flag.
+- `@sliderName` - Reads a Session Slider (floating-point number).
 
 ## Commands
 All commands start with `$`, and allow you to get access to various values, not just those coming from the session. Mods can add their own commands.
