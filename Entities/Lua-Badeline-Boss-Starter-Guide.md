@@ -127,6 +127,7 @@ The `beam` function accepts a table with these values as arguments:
 * followTime (number, default: 0.9) - How long (in seconds) the beam follows the player.
 * lockTime (number, default: 0.5) - How long (in seconds) the beam stays locked to a certain angle after `followTime` expires, before the beam actualy gets shot and becomes deadly.
 * angle (number?, default: nil, requires Frost Helper 1.47.0) - Angle (in degrees) to shoot at. When present, the beam is no longer shot at the player, and `followTime` gets ignored completely.
+* `followTargetAngleOffset` (number?: default: nil, requires Frost Helper 1.76.7) - The offset from the target (in degrees) the beam will be aimed at when locking onto the player, see [the PR description for a video](https://github.com/JaThePlayer/FrostHelper/pull/18)
 ```lua
 function ai()
     while true do
