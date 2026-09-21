@@ -25,6 +25,10 @@ Fields:
 - `.b` -> `int` - The Blue channel of this color, between 0 and 255 inclusive.
 - `.a` -> `int` - The Alpha channel of this color, between 0 and 255 inclusive.
 
+Operators:
+- `Color` * `float` -> `Color`
+- `Color` * `int` -> `Color`
+
 ## `Entity`
 A Celeste Entity, e.g. `$player`
 
@@ -44,6 +48,27 @@ Fields:
 ## `float`
 32-bit floating-point value, e.g. `1.312`.
 
+Operators:
+- `float` + `int` -> `float`
+- `float` + `float` -> `float`
+- `float` + `Vector2` -> `Vector2`
+- `float` - `int` -> `float`
+- `float` - `float` -> `float`
+- `float` - `Vector2` -> `Vector2`
+- `float` / `int` -> `float`
+- `float` / `float` -> `float`
+- `float` / `Vector2` -> `Vector2`
+- `float` // `int` -> `float`
+- `float` // `float` -> `float`
+- `float` // `Vector2` -> `Vector2`
+- `float` * `int` -> `float`
+- `float` * `float` -> `float`
+- `float` * `Vector2` -> `Vector2`
+- `float` * `Color` -> `Color`
+- `float` % `int` -> `float`
+- `float` % `float` -> `float`
+- `float` % `Vector2` -> `Vector2`
+
 ## `IEnumerable`
 Represents a collection of elements, e.g. `$strawberries`
 
@@ -60,6 +85,27 @@ The lambda receives one argument, set to the element to check.
 
 ## `int`
 32-bit integer value, can be negative.
+
+Operators:
+- `int` + `int` -> `int`
+- `int` + `float` -> `float`
+- `int` + `Vector2` -> `Vector2`
+- `int` - `int` -> `int`
+- `int` - `float` -> `float`
+- `int` - `Vector2` -> `Vector2`
+- `int` / `int` -> `int`
+- `int` / `float` -> `float`
+- `int` / `Vector2` -> `Vector2`
+- `int` // `int` -> `float`
+- `int` // `float` -> `float`
+- `int` // `Vector2` -> `Vector2`
+- `int` * `int` -> `int`
+- `int` * `float` -> `float`
+- `int` * `Vector2` -> `Vector2`
+- `int` * `Color` -> `Color`
+- `int` % `int` -> `int`
+- `int` % `float` -> `float`
+- `int` % `Vector2` -> `Vector2`
 
 ## `lambda`
 A sub-expression that can be evaluated by a Session Expression function.
@@ -93,6 +139,27 @@ Fields:
 - `.y` -> `float` - The position of the vector on the y-axis, e.g. $vec(3, 4).y -> 4
 - `.len` -> `float` - The length of the vector, calculated as $sqrt(x*x + y*y)
 - `.lenSq` -> `float` - The squared length of the vector, calculated as x*x + y*y. Faster to calculate than .len.
+- `.angle` -> `float` - The angle of this vector, in radians.
+
+Operators:
+- `Vector2` + `float` -> `Vector2`
+- `Vector2` + `int` -> `Vector2`
+- `Vector2` + `Vector2` -> `Vector2`
+- `Vector2` - `float` -> `Vector2`
+- `Vector2` - `int` -> `Vector2`
+- `Vector2` - `Vector2` -> `Vector2`
+- `Vector2` / `float` -> `Vector2`
+- `Vector2` / `int` -> `Vector2`
+- `Vector2` / `Vector2` -> `Vector2`
+- `Vector2` // `float` -> `Vector2`
+- `Vector2` // `int` -> `Vector2`
+- `Vector2` // `Vector2` -> `Vector2`
+- `Vector2` * `float` -> `Vector2`
+- `Vector2` * `int` -> `Vector2`
+- `Vector2` * `Vector2` -> `Vector2`
+- `Vector2` % `float` -> `Vector2`
+- `Vector2` % `int` -> `Vector2`
+- `Vector2` % `Vector2` -> `Vector2`
 
 
 # Commands
@@ -127,14 +194,19 @@ Functions can be called like `$func(arg1, arg2, ...)`:
 
 - `$abs(float x)` -> `float` - Returns the absolute value of x.
 - `$cbrt(float x)` -> `float` - Square root of x.
+- `$ceiling(float x)` -> `float` - Gets the ceiling of the value.
 - `$clamp(float x, float minVal, float maxVal)` -> `float` - Clamps the value of x so that its between min and max.
 - `$cos(float x)` -> `float` - Calculates trigonometrical functions, x is assumed to be in radians. (Tip: $pi)
 - `$dialog(string dialogId)` -> `string` - Gets the dialog text in the current language for the given dialogId.
 - `$exp(float x)` -> `float` - Cube root of x.
 - `$exp2(float x)` -> `float` - $e raised to the power of x
 - `$flags(string regex)` -> `IEnumerable<string>` - Creates a `IEnumerable<string>` containing all currently set flags matching the given regex.
+- `$floor(float x)` -> `float` - Gets the floor of the value.
 - `$hsv(float h, float s, float v)` -> `Color` - Creates a `Color` using h, s, v values, assumed to be in range 0-1.
+- `$hsva(float h, float s, float v, int alpha)` -> `Color` - Creates a `Color` using h, s, v values, assumed to be in range 0-1. Alpha is in range 0-255.
+- `$if(bool condition, any ifTrue, any ifFalse)` -> `any` - Returns the value of the 2nd argument if the 1st argument is true, otherwise returns the 3rd argument.
 - `$lerp(float x, float y, float amount)` -> `float` - Performs a linear interpolation between two values based on the given weight. Params: x — The first value, which is intended to be the lower bound. y — The second value, which is intended to be the upper bound. amount — A value between 0 and 1, that indicates the weight of the interpolation.
+- `$lerpc(Color source, Color destination, float amount)` -> `Color` - Performs a linear interpolation between two colors based on the given weight. Params: x — The first value, which is intended to be the lower bound. y — The second value, which is intended to be the upper bound. amount — A value between 0 and 1, that indicates the weight of the interpolation.
 - `$log(float x, float y)` -> `float` - The base-y logarithm of x.
 - `$log10(float x)` -> `float` - The base-10 logarithm of x.
 - `$log2(float x)` -> `float` - The base-2 logarithm of x.
@@ -145,6 +217,7 @@ Functions can be called like `$func(arg1, arg2, ...)`:
 - `$pow2(float x)` -> `float` - x raised to the power of 2.
 - `$range(int min, int max)` -> `IEnumerable<int>` - Creates a `IEnumerable<int>` containing numbers between min (inclusive) and max (exclusive).
 - `$rgb(int r, int g, int b)` -> `Color` - Creates a `Color` using r, g, b values, assumed to be in range 0-255.
+- `$rgba(int r, int g, int b, int a)` -> `Color` - Creates a `Color` using r, g, b, a values, assumed to be in range 0-255.
 - `$round(float x)` -> `float` - Rounds the value.
 - `$sin(float x)` -> `float` - Calculates trigonometrical functions, x is assumed to be in radians. (Tip: $pi)
 - `$sqrt(float x)` -> `float` - x raised to the power of 2.
@@ -185,3 +258,4 @@ To read directional inputs, you can use these commands:
 These values are Vector2's containing floats in the range [-1, 1]. When playing on a controller, these might be non-integer values, but on keyboard, they will always be -1, 0 or 1. Make sure to keep this in mind, and check the *sign* of the values (using `< 0` or `> 0`) in most cases.
 
 For example `$input.aim.y < 0` checks if the player is aiming downwards.
+
